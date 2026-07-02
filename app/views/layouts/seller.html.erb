@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <title><%= page_title(content_for(:title) || "Seller") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+  <body class="h-full bg-slate-100 text-slate-900">
+    <div class="flex min-h-full">
+      <aside class="hidden w-60 shrink-0 flex-col bg-slate-900 text-slate-300 lg:flex">
+        <div class="px-6 py-5 text-lg font-bold text-white">Bazaar <span class="text-indigo-400">Seller</span></div>
+        <nav class="flex-1 space-y-1 px-3 text-sm">
+          <%= nav_link "Dashboard", seller_root_path %>
+          <%= nav_link "Products", seller_products_path %>
+          <%= nav_link "Orders", seller_orders_path %>
+          <%= nav_link "Payouts", seller_payouts_path %>
+        </nav>
+        <div class="space-y-1 border-t border-slate-800 px-3 py-4 text-sm">
+          <%= link_to "← Storefront", root_path, class: "block rounded px-3 py-2 hover:bg-slate-800" %>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "block w-full rounded px-3 py-2 text-left hover:bg-slate-800" %>
+        </div>
+      </aside>
+
+      <div class="flex-1">
+        <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
+          <h1 class="text-lg font-semibold text-slate-800"><%= content_for(:heading) || "Seller dashboard" %></h1>
+          <span class="text-sm text-slate-500"><%= current_shop&.name %></span>
+        </header>
+
+        <% if flash.any? %>
+          <div class="space-y-2 px-6 pt-4">
+            <% flash.each do |level, message| %>
+              <div class="rounded-lg border px-4 py-3 text-sm <%= flash_class(level) %>"><%= message %></div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <main class="p-6"><%= yield %></main>
+      </div>
+    </div>
+  </body>
+</html>

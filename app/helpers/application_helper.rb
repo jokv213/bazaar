@@ -21,6 +21,12 @@ module ApplicationHelper
       "focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
   end
 
+  def nav_link(label, path)
+    active = current_page?(path) || (path != "/" && request.path.start_with?(path))
+    state  = active ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"
+    link_to label, path, class: "block rounded px-3 py-2 #{state}"
+  end
+
   def flash_class(level)
     {
       "notice" => "bg-emerald-50 text-emerald-800 border-emerald-200",

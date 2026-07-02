@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  # Avo admin — mounted at /admin, restricted to admins.
+  authenticate :user, ->(u) { u.has_role?(:admin) } do
+    mount_avo
+  end
+
   devise_for :users, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
 
   # ── Storefront (public shopping experience) ──────────────────────
@@ -15,6 +20,41 @@ Rails.application.routes.draw do
     resource  :checkout,   only: %i[show create]
     resources :orders,     only: %i[index show]
     resources :favorites,  only: %i[create destroy]
+  end
+
+  # ── Seller dashboard ─────────────────────────────────────────────
+  namespace :seller do
+    root "dashboard#index"
+    resources :products do
+      member do
+        patch :publish
+        patch :archive
+      end
+    end
+    resources :orders, only: %i[index show] do
+      member do
+        patch :fulfill
+        patch :ship
+        patch :deliver
+      end
+    end
+    resources :payouts, only: :index
+  end
+
+  # ── JSON API (v1) ────────────────────────────────────────────────
+  namespace :api, defaults: { format: :json } do
+    namespace :v1 do
+      post "auth", to: "authentication#create"
+      resources :products, only: %i[index show]
+      resources :shops,    only: %i[index show]
+      resources :orders,   only: %i[index show]
+    end
+  end
+
+  # ── Background jobs UI (admins only, guarded in the constraint) ──
+  require "sidekiq/web"
+  authenticate :user, ->(u) { u.has_role?(:admin) } do
+    mount Sidekiq::Web => "/sidekiq"
   end
 
   # ── Health / PWA ─────────────────────────────────────────────────
