@@ -30,7 +30,10 @@ module Checkout
         @cart.update!(status: :converted)
       end
 
-      orders.each { |order| OrderConfirmationJob.perform_later(order.id) }
+      orders.each do |order|
+        OrderConfirmationJob.perform_later(order.id)
+        notify_seller(order)
+      end
       Result.new(success: true, orders: orders)
     rescue ActiveRecord::RecordInvalid, ProcessingError => e
       failure(e.message)
@@ -42,7 +45,7 @@ module Checkout
       subtotal = items.sum { |i| i.unit_price.cents * i.quantity }
       applied  = applicable_coupon(coupon, shop)
       discount = applied ? applied.discount_for(Money.new(subtotal, "JPY")).cents : 0
-      taxable  = [subtotal - discount, 0].max
+      taxable  = [ subtotal - discount, 0 ].max
       tax      = (taxable * TAX_RATE).round
       total    = taxable + SHIPPING_FEE + tax
 
@@ -89,6 +92,12 @@ module Checkout
       return if @coupon_code.blank?
 
       Coupon.live.where("lower(code) = ?", @coupon_code.downcase).first
+    end
+
+    def notify_seller(order)
+      OrderPlacedNotifier.with(record: order).deliver(order.shop.owner)
+    rescue StandardError => e
+      Rails.logger.warn("[checkout] seller notification failed: #{e.message}")
     end
 
     def failure(message)

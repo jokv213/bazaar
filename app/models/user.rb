@@ -13,6 +13,7 @@ class User < ApplicationRecord
   has_many :favorites, dependent: :destroy
   has_many :favorite_products, through: :favorites, source: :product
   has_one  :cart, dependent: :destroy
+  has_many :notifications, as: :recipient, dependent: :destroy, class_name: "Noticed::Notification"
 
   # ── Validations ─────────────────────────────────────────────────
   validates :first_name, :last_name, presence: true, on: :update
@@ -21,7 +22,7 @@ class User < ApplicationRecord
   after_create :assign_default_role
 
   def full_name
-    [first_name, last_name].compact.join(" ").presence || email.split("@").first
+    [ first_name, last_name ].compact.join(" ").presence || email.split("@").first
   end
 
   def seller? = has_role?(:seller) || shop.present?

@@ -3,6 +3,9 @@ class Product < ApplicationRecord
   friendly_id :title, use: :slugged
   include Discard::Model
   include PgSearch::Model
+  include PublicActivity::Model
+  tracked only: %i[create update],
+          owner: ->(controller, _model) { controller&.current_user }
 
   belongs_to :shop
   belongs_to :category, optional: true
@@ -31,7 +34,7 @@ class Product < ApplicationRecord
     prices = variants.map(&:price)
     return nil if prices.empty?
 
-    [prices.min, prices.max]
+    [ prices.min, prices.max ]
   end
 
   def min_price = variants.minimum(:price_cents)&.then { |c| Money.new(c, "JPY") }

@@ -29,7 +29,7 @@ module Storefront
       return scope if params[:category].blank?
 
       @category = Category.friendly.find(params[:category])
-      scope.where(category_id: [@category.id, *@category.descendant_ids])
+      scope.where(category_id: [ @category.id, *@category.descendant_ids ])
     rescue ActiveRecord::RecordNotFound
       scope
     end

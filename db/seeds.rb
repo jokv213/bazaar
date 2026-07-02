@@ -4,8 +4,8 @@ puts "== Seeding Bazaar =="
 
 if Rails.env.development?
   puts "  clearing existing data…"
-  [OrderItem, Payment, Shipment, Order, CartItem, Cart, Review, Favorite,
-   ProductVariant, Product, Coupon, Payout, Category, Shop, Address].each(&:delete_all)
+  [ OrderItem, Payment, Shipment, Order, CartItem, Cart, Review, Favorite,
+   ProductVariant, Product, Coupon, Payout, Category, Shop, Address ].each(&:delete_all)
   User.delete_all
   Role.delete_all
 end
@@ -35,7 +35,7 @@ shops = []
   seller.add_role(:seller)
   shops << Shop.create!(owner: seller, name: Faker::Company.unique.name.truncate(60),
                         status: :active, description: Faker::Company.catch_phrase,
-                        commission_rate: [8, 10, 12, 15].sample,
+                        commission_rate: [ 8, 10, 12, 15 ].sample,
                         city: Faker::Address.city, country: "JP")
 end
 puts "  #{shops.size} shops  → seller1..6@bazaar.test / password123"
@@ -79,7 +79,7 @@ puts "  #{buyers.size} buyers → buyer1..20@bazaar.test / password123"
 5.times do |i|
   Coupon.create!(shop: (i.even? ? nil : shops.sample), code: "BAZAAR#{i + 1}0",
                  discount_type: %i[percentage fixed].sample,
-                 value: [5, 10, 15, 500, 1000].sample,
+                 value: [ 5, 10, 15, 500, 1000 ].sample,
                  usage_limit: 100, expires_at: 30.days.from_now)
 end
 
@@ -149,6 +149,14 @@ shops.each do |shop|
                  period_start: 1.month.ago.beginning_of_month,
                  period_end: 1.month.ago.end_of_month)
 end
+
+# ── Sample seller notifications ───────────────────────────────────
+Order.order(Arel.sql("RANDOM()")).limit(15).each do |order|
+  OrderPlacedNotifier.with(record: order).deliver(order.shop.owner)
+rescue StandardError
+  next
+end
+puts "  #{Noticed::Notification.count} notifications"
 
 puts "== Seed complete: #{User.count} users · #{Shop.count} shops · " \
      "#{Product.count} products · #{Order.count} orders · #{Review.count} reviews =="

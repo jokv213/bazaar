@@ -7,7 +7,7 @@ module Api
         @pagy, records = pagy(products, limit: params.fetch(:per_page, 20).to_i.clamp(1, 100))
 
         render json: ProductSerializer.new(
-          records, include: [:shop], meta: pagination_meta(@pagy)
+          records, include: [ :shop ], meta: pagination_meta(@pagy)
         ).serializable_hash
       end
 

@@ -1,0 +1,8 @@
+<%= turbo_stream.prepend "reviews" do %>
+  <%= render partial: "storefront/reviews/review", locals: { review: @review } %>
+<% end %>
+<%= turbo_stream.remove "no-reviews" %>
+<%= turbo_stream.replace "review-form" do %>
+  <%= render partial: "storefront/reviews/form", locals: { product: @product } %>
+<% end %>
+<%= turbo_stream.update "flash", "Thanks for your review!" %>

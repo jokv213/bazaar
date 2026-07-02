@@ -3,7 +3,7 @@ class Category < ApplicationRecord
   friendly_id :name, use: :slugged
 
   has_ancestry orphan_strategy: :adopt
-  acts_as_list scope: [:ancestry]
+  acts_as_list scope: [ :ancestry ]
 
   has_many :products, dependent: :nullify
 

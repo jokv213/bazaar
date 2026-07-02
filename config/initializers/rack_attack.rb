@@ -18,8 +18,8 @@ class Rack::Attack
   ### Custom throttled response ###
   self.throttled_responder = lambda do |request|
     retry_after = (request.env["rack.attack.match_data"] || {})[:period]
-    [429, { "Content-Type" => "application/json", "Retry-After" => retry_after.to_s },
-     [{ error: "Rate limit exceeded. Retry later." }.to_json]]
+    [ 429, { "Content-Type" => "application/json", "Retry-After" => retry_after.to_s },
+     [ { error: "Rate limit exceeded. Retry later." }.to_json ] ]
   end
 end
 

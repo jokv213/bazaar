@@ -4,12 +4,24 @@ module Storefront
 
     def create
       @product = Product.visible.friendly.find(params[:product_slug])
-      review = @product.reviews.build(review_params.merge(user: current_user))
+      @review = @product.reviews.build(review_params.merge(user: current_user))
 
-      if review.save
-        redirect_to product_path(@product), notice: "Thanks for your review!"
+      if @review.save
+        respond_to do |format|
+          format.turbo_stream
+          format.html { redirect_to product_path(@product), notice: "Thanks for your review!" }
+        end
       else
-        redirect_to product_path(@product), alert: review.errors.full_messages.to_sentence
+        respond_to do |format|
+          format.turbo_stream do
+            render turbo_stream: turbo_stream.replace(
+              "review-form",
+              partial: "storefront/reviews/form",
+              locals: { product: @product, review: @review }
+            )
+          end
+          format.html { redirect_to product_path(@product), alert: @review.errors.full_messages.to_sentence }
+        end
       end
     end
 

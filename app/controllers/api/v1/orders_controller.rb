@@ -10,7 +10,7 @@ module Api
 
       def show
         order = current_api_user.orders.find(params[:id])
-        render json: OrderSerializer.new(order, include: [:items]).serializable_hash
+        render json: OrderSerializer.new(order, include: [ :items ]).serializable_hash
       end
     end
   end

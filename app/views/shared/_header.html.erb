@@ -21,6 +21,13 @@
       <% end %>
 
       <% if user_signed_in? %>
+        <%= link_to notifications_path, class: "relative inline-flex items-center text-slate-700 hover:text-indigo-600" do %>
+          <span aria-hidden="true">🔔</span>
+          <% unread = current_user.notifications.where(read_at: nil).count %>
+          <% if unread.positive? %>
+            <span class="absolute -right-2 -top-2 inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white"><%= unread %></span>
+          <% end %>
+        <% end %>
         <details class="relative">
           <summary class="cursor-pointer list-none font-medium text-slate-700 hover:text-indigo-600"><%= current_user.full_name %> ▾</summary>
           <div class="absolute right-0 z-50 mt-2 w-52 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">

@@ -48,7 +48,7 @@ class CreateBazaarCore < ActiveRecord::Migration[7.2]
     add_index :products, :slug, unique: true
     add_index :products, :status
     add_index :products, :discarded_at
-    add_index :products, [:shop_id, :status]
+    add_index :products, [ :shop_id, :status ]
 
     # ── Product variants (SKU / price / stock) ──────────────────────
     create_table :product_variants do |t|
@@ -64,7 +64,7 @@ class CreateBazaarCore < ActiveRecord::Migration[7.2]
       t.timestamps
     end
     add_index :product_variants, :sku, unique: true
-    add_index :product_variants, [:product_id, :position]
+    add_index :product_variants, [ :product_id, :position ]
 
     # ── Addresses ───────────────────────────────────────────────────
     create_table :addresses do |t|
@@ -80,7 +80,7 @@ class CreateBazaarCore < ActiveRecord::Migration[7.2]
       t.boolean :default, null: false, default: false
       t.timestamps
     end
-    add_index :addresses, [:user_id, :default]
+    add_index :addresses, [ :user_id, :default ]
 
     # ── Carts ───────────────────────────────────────────────────────
     create_table :carts do |t|
@@ -96,7 +96,7 @@ class CreateBazaarCore < ActiveRecord::Migration[7.2]
       t.integer :quantity, null: false, default: 1
       t.timestamps
     end
-    add_index :cart_items, [:cart_id, :product_variant_id], unique: true
+    add_index :cart_items, [ :cart_id, :product_variant_id ], unique: true
 
     # ── Coupons ─────────────────────────────────────────────────────
     create_table :coupons do |t|
@@ -130,7 +130,7 @@ class CreateBazaarCore < ActiveRecord::Migration[7.2]
     end
     add_index :orders, :number, unique: true
     add_index :orders, :state
-    add_index :orders, [:shop_id, :state]
+    add_index :orders, [ :shop_id, :state ]
 
     create_table :order_items do |t|
       t.references :order, null: false, foreign_key: true
@@ -178,7 +178,7 @@ class CreateBazaarCore < ActiveRecord::Migration[7.2]
       t.datetime :discarded_at
       t.timestamps
     end
-    add_index :reviews, [:product_id, :user_id], unique: true
+    add_index :reviews, [ :product_id, :user_id ], unique: true
 
     # ── Payouts (seller earnings) ───────────────────────────────────
     create_table :payouts do |t|
@@ -198,6 +198,6 @@ class CreateBazaarCore < ActiveRecord::Migration[7.2]
       t.references :product, null: false, foreign_key: true
       t.timestamps
     end
-    add_index :favorites, [:user_id, :product_id], unique: true
+    add_index :favorites, [ :user_id, :product_id ], unique: true
   end
 end

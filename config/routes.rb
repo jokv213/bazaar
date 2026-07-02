@@ -18,8 +18,14 @@ Rails.application.routes.draw do
     resource  :cart,       only: :show
     resources :cart_items, only: %i[create update destroy]
     resource  :checkout,   only: %i[show create]
-    resources :orders,     only: %i[index show]
+    resources :orders,     only: %i[index show] do
+      member { get :invoice }
+    end
     resources :favorites,  only: %i[create destroy]
+    resources :notifications, only: %i[index] do
+      collection { patch :read_all }
+      member { patch :read }
+    end
   end
 
   # ── Seller dashboard ─────────────────────────────────────────────

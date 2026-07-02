@@ -19,7 +19,7 @@ class Coupon < ApplicationRecord
     if percentage?
       subtotal_money * (value / 100.0)
     else
-      [Money.new(value, subtotal_money.currency), subtotal_money].min
+      [ Money.new(value, subtotal_money.currency), subtotal_money ].min
     end
   end
 end

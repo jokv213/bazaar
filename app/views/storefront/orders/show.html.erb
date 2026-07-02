@@ -1,6 +1,9 @@
 <% content_for :title, "Order #{@order.number}" %>
 
-<%= link_to "← Back to orders", orders_path, class: "text-sm text-indigo-600 hover:underline" %>
+<div class="flex items-center justify-between">
+  <%= link_to "← Back to orders", orders_path, class: "text-sm text-indigo-600 hover:underline" %>
+  <%= link_to "Download invoice (PDF)", invoice_order_path(@order), class: "rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" %>
+</div>
 <div class="mt-4 flex items-center justify-between">
   <h1 class="font-mono text-2xl font-bold text-slate-900"><%= @order.number %></h1>
   <%= render "shared/order_state", state: @order.state %>

@@ -1,5 +1,7 @@
 class Order < ApplicationRecord
   include AASM
+  include PublicActivity::Model
+  tracked only: %i[create]
 
   belongs_to :user, optional: true
   belongs_to :shop

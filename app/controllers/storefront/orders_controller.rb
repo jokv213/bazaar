@@ -13,5 +13,13 @@ module Storefront
                            .includes(:shop, :payment, :shipment, items: { product_variant: :product })
                            .find(params[:id])
     end
+
+    def invoice
+      order = current_user.orders.includes(:shop, :items).find(params[:id])
+      send_data Invoices::Generator.new(order).render,
+                filename: "invoice-#{order.number}.pdf",
+                type: "application/pdf",
+                disposition: "inline"
+    end
   end
 end

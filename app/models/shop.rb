@@ -23,7 +23,7 @@ class Shop < ApplicationRecord
   scope :visible, -> { kept.active }
 
   def full_address
-    [address, city, country].compact_blank.join(", ")
+    [ address, city, country ].compact_blank.join(", ")
   end
 
   def self.ransackable_attributes(_auth = nil) = %w[name status city created_at]

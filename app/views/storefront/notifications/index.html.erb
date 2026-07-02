@@ -1,0 +1,27 @@
+<% content_for :title, "Notifications" %>
+
+<div class="flex items-center justify-between">
+  <h1 class="text-2xl font-bold text-slate-900">Notifications</h1>
+  <% if current_user.notifications.where(read_at: nil).exists? %>
+    <%= button_to "Mark all read", read_all_notifications_path, method: :patch,
+          class: "rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50" %>
+  <% end %>
+</div>
+
+<div class="mt-6 space-y-2">
+  <% @notifications.each do |n| %>
+    <div class="flex items-center justify-between rounded-xl border p-4 <%= n.read_at ? 'border-slate-200 bg-white' : 'border-indigo-200 bg-indigo-50/50' %>">
+      <div>
+        <p class="text-sm text-slate-800"><%= (n.message rescue "Notification") %></p>
+        <p class="text-xs text-slate-400"><%= time_ago_in_words(n.created_at) %> ago</p>
+      </div>
+      <%= button_to "View", read_notification_path(n), method: :patch,
+            class: "shrink-0 text-sm text-indigo-600 hover:underline" %>
+    </div>
+  <% end %>
+  <% if @notifications.empty? %>
+    <p class="rounded-xl border border-dashed border-slate-300 bg-white py-12 text-center text-slate-500">No notifications yet.</p>
+  <% end %>
+</div>
+
+<div class="mt-6 pagy"><%== pagy_nav(@pagy) %></div>
