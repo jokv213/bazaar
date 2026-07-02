@@ -47,7 +47,7 @@ gem "money-rails"          # money columns / currency
 gem "stripe"
 
 # ── Files / images / geocoding ──────────────────────────────────────
-gem "image_processing", "~> 1.2"   # ActiveStorage variants via libvips
+gem "image_processing", "~> 2.0"   # ActiveStorage variants via libvips
 gem "active_storage_validations"
 gem "geocoder"
 
