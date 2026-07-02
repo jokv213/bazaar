@@ -3,7 +3,7 @@ class Shop < ApplicationRecord
   friendly_id :name, use: :slugged
   include Discard::Model
 
-  belongs_to :owner, class_name: "User"
+  belongs_to :owner, class_name: "User", inverse_of: :shop
   has_many :products, dependent: :destroy
   has_many :orders, dependent: :restrict_with_error
   has_many :coupons, dependent: :destroy

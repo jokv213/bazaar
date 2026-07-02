@@ -28,7 +28,9 @@ RSpec.configure do |config|
   # FactoryBot: build/create without the FactoryBot. prefix
   config.include FactoryBot::Syntax::Methods
 
-  # Devise/Warden test helpers for request & controller specs
+  # Devise/Warden test helpers
+  config.include Devise::Test::IntegrationHelpers, type: :request
+  config.include Devise::Test::IntegrationHelpers, type: :system
   config.include Warden::Test::Helpers
   config.after(:each) { Warden.test_reset! }
 end

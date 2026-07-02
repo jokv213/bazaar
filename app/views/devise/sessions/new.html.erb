@@ -1,0 +1,37 @@
+<% content_for :title, "Sign in" %>
+<div class="mx-auto max-w-md">
+  <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <h1 class="text-2xl font-bold text-slate-900">Welcome back</h1>
+    <p class="mt-1 text-sm text-slate-500">Sign in to your Bazaar account.</p>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name),
+          html: { data: { turbo: false }, class: "mt-6 space-y-4" }) do |f| %>
+      <div>
+        <%= f.label :email, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: input_class %>
+      </div>
+      <div>
+        <%= f.label :password, class: "block text-sm font-medium text-slate-700" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: input_class %>
+      </div>
+      <% if devise_mapping.rememberable? %>
+        <label class="flex items-center gap-2 text-sm text-slate-600">
+          <%= f.check_box :remember_me, class: "rounded border-slate-300" %> Remember me
+        </label>
+      <% end %>
+      <%= f.submit "Sign in", class: "w-full cursor-pointer rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white hover:bg-indigo-500" %>
+    <% end %>
+
+    <div class="mt-4 text-center text-sm text-slate-500">
+      <%= link_to "Create an account", new_registration_path(resource_name), class: "text-indigo-600 hover:underline" %>
+      · <%= link_to "Forgot password?", new_password_path(resource_name), class: "text-indigo-600 hover:underline" %>
+    </div>
+
+    <div class="mt-4 rounded-lg bg-slate-50 p-3 text-center text-xs text-slate-500">
+      Demo logins: <span class="font-mono">admin@bazaar.test</span> ·
+      <span class="font-mono">seller1@bazaar.test</span> ·
+      <span class="font-mono">buyer1@bazaar.test</span><br>
+      password <span class="font-mono">password123</span>
+    </div>
+  </div>
+</div>

@@ -6,7 +6,7 @@ class User < ApplicationRecord
          :trackable, :omniauthable, omniauth_providers: %i[google_oauth2]
 
   # ── Associations ────────────────────────────────────────────────
-  has_one  :shop, dependent: :destroy
+  has_one  :shop, foreign_key: :owner_id, inverse_of: :owner, dependent: :destroy
   has_many :addresses, dependent: :destroy
   has_many :orders, dependent: :nullify
   has_many :reviews, dependent: :destroy

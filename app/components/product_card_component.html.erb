@@ -1,0 +1,23 @@
+<%= link_to helpers.product_path(product), class: "group block overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-md" do %>
+  <div class="aspect-square overflow-hidden bg-slate-100">
+    <% if product.cover_image %>
+      <%= image_tag product.cover_image.variant(resize_to_fill: [400, 400]),
+            class: "h-full w-full object-cover transition group-hover:scale-105", loading: "lazy" %>
+    <% else %>
+      <div class="flex h-full w-full items-center justify-center text-4xl font-black text-white"
+           style="background: linear-gradient(135deg, hsl(<%= placeholder_hue %> 70% 60%), hsl(<%= (placeholder_hue + 40) % 360 %> 70% 45%));">
+        <%= product.title.first&.upcase %>
+      </div>
+    <% end %>
+  </div>
+  <div class="p-3">
+    <p class="truncate text-xs text-slate-400"><%= product.shop.name %></p>
+    <h3 class="mt-0.5 line-clamp-2 min-h-[2.5rem] text-sm font-medium text-slate-800 group-hover:text-indigo-600"><%= product.title %></h3>
+    <div class="mt-2 flex items-center justify-between">
+      <span class="font-semibold text-slate-900"><%= product.price_label %></span>
+      <% if product.reviews_count.positive? %>
+        <span class="text-xs text-amber-500">★ <%= product.rating.round(1) %> <span class="text-slate-400">(<%= product.reviews_count %>)</span></span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

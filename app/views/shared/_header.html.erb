@@ -1,0 +1,44 @@
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
+    <%= link_to root_path, class: "flex items-center gap-2 whitespace-nowrap text-xl font-bold tracking-tight text-indigo-600" do %>
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">B</span>
+      <span class="hidden sm:inline">Bazaar</span>
+    <% end %>
+
+    <%= form_with url: products_path, method: :get, class: "flex-1 max-w-xl" do %>
+      <input type="text" name="q" value="<%= params[:q] %>" placeholder="Search products…"
+             class="w-full rounded-full border border-slate-300 bg-slate-50 px-5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+    <% end %>
+
+    <nav class="flex items-center gap-4 text-sm">
+      <%= link_to "Products", products_path, class: "hidden font-medium text-slate-600 hover:text-indigo-600 md:block" %>
+
+      <%= link_to cart_path, class: "relative inline-flex items-center gap-1 font-medium text-slate-700 hover:text-indigo-600" do %>
+        <span aria-hidden="true">🛒</span><span class="hidden sm:inline">Cart</span>
+        <% if current_cart.item_count.positive? %>
+          <span class="absolute -right-3 -top-2 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-indigo-600 px-1 text-xs font-bold text-white"><%= current_cart.item_count %></span>
+        <% end %>
+      <% end %>
+
+      <% if user_signed_in? %>
+        <details class="relative">
+          <summary class="cursor-pointer list-none font-medium text-slate-700 hover:text-indigo-600"><%= current_user.full_name %> ▾</summary>
+          <div class="absolute right-0 z-50 mt-2 w-52 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+            <%= link_to "My orders", orders_path, class: "block px-4 py-2 text-slate-700 hover:bg-slate-50" %>
+            <% if current_user.seller? %>
+              <%= link_to "Seller dashboard", "/seller", class: "block px-4 py-2 text-slate-700 hover:bg-slate-50" %>
+            <% end %>
+            <% if current_user.admin? %>
+              <%= link_to "Admin", "/admin", class: "block px-4 py-2 text-slate-700 hover:bg-slate-50" %>
+            <% end %>
+            <%= button_to "Sign out", destroy_user_session_path, method: :delete,
+                  class: "block w-full px-4 py-2 text-left text-slate-700 hover:bg-slate-50" %>
+          </div>
+        </details>
+      <% else %>
+        <%= link_to "Sign in", new_user_session_path, class: "font-medium text-slate-700 hover:text-indigo-600" %>
+        <%= link_to "Sign up", new_user_registration_path, class: "rounded-full bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-500" %>
+      <% end %>
+    </nav>
+  </div>
+</header>

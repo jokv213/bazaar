@@ -1,23 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" class="h-full">
   <head>
-    <title><%= content_for(:title) || "Bazaar" %></title>
+    <title><%= page_title(content_for(:title)) %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= yield :head %>
-
-    <link rel="manifest" href="/manifest.json">
-    <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="h-full bg-slate-50 text-slate-900 antialiased flex flex-col min-h-full">
+    <%= render "shared/header" %>
+
+    <% if flash.any? %>
+      <div class="mx-auto w-full max-w-7xl px-4 mt-4 space-y-2">
+        <% flash.each do |level, message| %>
+          <div class="rounded-lg border px-4 py-3 text-sm <%= flash_class(level) %>"><%= message %></div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+      <%= yield %>
+    </main>
+
+    <%= render "shared/footer" %>
   </body>
 </html>

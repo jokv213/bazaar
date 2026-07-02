@@ -1,0 +1,13 @@
+<footer class="border-t border-slate-200 bg-white">
+  <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row">
+    <div>
+      <span class="font-semibold text-slate-700">Bazaar</span> — a multi-vendor marketplace demo.
+      <div class="mt-1 text-xs">Rails <%= Rails.version %> · Ruby <%= RUBY_VERSION %></div>
+    </div>
+    <div class="flex gap-6">
+      <%= link_to "Browse", products_path, class: "hover:text-indigo-600" %>
+      <%= link_to "Sell on Bazaar", "/seller", class: "hover:text-indigo-600" %>
+      <a href="/up" class="hover:text-indigo-600">Status</a>
+    </div>
+  </div>
+</footer>

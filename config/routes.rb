@@ -1,15 +1,24 @@
 Rails.application.routes.draw do
-  devise_for :users
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  devise_for :users, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # ── Storefront (public shopping experience) ──────────────────────
+  root "storefront/home#index"
+
+  scope module: :storefront do
+    resources :products, only: %i[index show], param: :slug do
+      resources :reviews, only: %i[create destroy]
+    end
+    resources :shops,      only: :show, param: :slug
+    resources :categories, only: :show, param: :slug
+    resource  :cart,       only: :show
+    resources :cart_items, only: %i[create update destroy]
+    resource  :checkout,   only: %i[show create]
+    resources :orders,     only: %i[index show]
+    resources :favorites,  only: %i[create destroy]
+  end
+
+  # ── Health / PWA ─────────────────────────────────────────────────
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/*
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

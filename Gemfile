@@ -33,7 +33,7 @@ gem "sidekiq-scheduler"
 # ── Search / query / pagination ─────────────────────────────────────
 gem "pg_search"
 gem "ransack"
-gem "pagy"
+gem "pagy", "~> 9.3"
 
 # ── Domain modeling ─────────────────────────────────────────────────
 gem "aasm"                 # order / payment state machines

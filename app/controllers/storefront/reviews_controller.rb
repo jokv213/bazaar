@@ -1,0 +1,28 @@
+module Storefront
+  class ReviewsController < ApplicationController
+    before_action :authenticate_user!
+
+    def create
+      @product = Product.visible.friendly.find(params[:product_slug])
+      review = @product.reviews.build(review_params.merge(user: current_user))
+
+      if review.save
+        redirect_to product_path(@product), notice: "Thanks for your review!"
+      else
+        redirect_to product_path(@product), alert: review.errors.full_messages.to_sentence
+      end
+    end
+
+    def destroy
+      review = current_user.reviews.find(params[:id])
+      review.discard
+      redirect_to product_path(review.product), notice: "Review removed."
+    end
+
+    private
+
+    def review_params
+      params.require(:review).permit(:rating, :title, :body)
+    end
+  end
+end

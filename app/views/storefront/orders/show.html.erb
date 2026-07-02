@@ -1,0 +1,46 @@
+<% content_for :title, "Order #{@order.number}" %>
+
+<%= link_to "← Back to orders", orders_path, class: "text-sm text-indigo-600 hover:underline" %>
+<div class="mt-4 flex items-center justify-between">
+  <h1 class="font-mono text-2xl font-bold text-slate-900"><%= @order.number %></h1>
+  <%= render "shared/order_state", state: @order.state %>
+</div>
+
+<div class="mt-6 grid gap-8 lg:grid-cols-3">
+  <div class="space-y-3 lg:col-span-2">
+    <% @order.items.each do |item| %>
+      <div class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4">
+        <div class="flex-1">
+          <p class="font-medium text-slate-800"><%= item.title_snapshot %></p>
+          <p class="text-xs text-slate-400"><%= item.sku_snapshot %> · <%= money(item.unit_price) %> × <%= item.quantity %></p>
+        </div>
+        <span class="font-semibold text-slate-900"><%= money(item.subtotal) %></span>
+      </div>
+    <% end %>
+    <% if @order.shipment %>
+      <div class="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+        <span class="font-medium text-slate-800">Shipment:</span>
+        <%= @order.shipment.carrier %> · <%= @order.shipment.tracking_number %>
+        (<%= @order.shipment.state.humanize %>)
+      </div>
+    <% end %>
+  </div>
+
+  <aside class="h-fit rounded-xl border border-slate-200 bg-white p-6">
+    <h2 class="font-semibold text-slate-800">Summary</h2>
+    <div class="mt-4 space-y-1 text-sm">
+      <div class="flex justify-between"><span>Subtotal</span><span><%= money(@order.subtotal) %></span></div>
+      <div class="flex justify-between text-slate-500"><span>Discount</span><span>−<%= money(@order.discount) %></span></div>
+      <div class="flex justify-between"><span>Shipping</span><span><%= money(@order.shipping_fee) %></span></div>
+      <div class="flex justify-between"><span>Tax</span><span><%= money(@order.tax) %></span></div>
+      <hr class="my-2">
+      <div class="flex justify-between text-base font-bold"><span>Total</span><span><%= money(@order.total) %></span></div>
+    </div>
+    <div class="mt-4 text-xs text-slate-500">
+      <p class="font-medium text-slate-700">Ship to</p>
+      <p><%= @order.shipping_address["full_name"] %></p>
+      <p><%= @order.shipping_address["postal_code"] %> <%= @order.shipping_address["prefecture"] %><%= @order.shipping_address["city"] %></p>
+      <p><%= @order.shipping_address["line1"] %></p>
+    </div>
+  </aside>
+</div>
