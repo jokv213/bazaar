@@ -40,7 +40,7 @@ gem "aasm"                 # order / payment state machines
 gem "ancestry"             # nested category tree
 gem "acts_as_list"         # ordered collections
 gem "friendly_id", "~> 5.5"
-gem "discard", "~> 1.3"    # soft delete
+gem "discard", "~> 2.0"    # soft delete
 gem "money-rails"          # money columns / currency
 
 # ── Payments ────────────────────────────────────────────────────────
