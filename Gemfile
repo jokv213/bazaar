@@ -4,7 +4,7 @@ source "https://rubygems.org"
 #  Bazaar — multi-vendor marketplace (Rails 7.2.3.1 / Ruby 4.0)
 # ═══════════════════════════════════════════════════════════════════
 
-gem "rails", "~> 7.2.3", ">= 7.2.3.1"
+gem "rails", "~> 8.1.3"
 
 # ── Core / server / assets ──────────────────────────────────────────
 gem "sprockets-rails"
